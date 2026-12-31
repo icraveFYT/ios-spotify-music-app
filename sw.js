@@ -1,12 +1,12 @@
 /* iOS Spotify Music service worker.
    App shell: stale-while-revalidate (instant + offline).
    Audius API / audio streams / artwork: network-only, never cached. */
-const CACHE = "ios-spotify-music-v2";
+const CACHE = "ios-spotify-music-v3";
 const SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=3",
+  "./app.js?v=3",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
