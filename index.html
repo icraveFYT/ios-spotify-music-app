@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
-  <meta name="description" content="iOS Spotify Music — an iOS-theme music app with India's Top Songs, search, liked songs, playlists and 30-second previews." />
+  <meta name="description" content="iOS Spotify Music — an iOS-theme music app with free full songs (no login), search, liked songs, playlists and your own MP3s. Installable as a real app." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="iOS Music" />
   <title>iOS Spotify Music</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -42,9 +43,22 @@
 
         <div class="chip-row" role="group" aria-label="Home filters">
           <button class="chip is-on" type="button" id="chipAll">All</button>
-          <button class="chip" type="button" data-chip-search="Bollywood hits">Bollywood</button>
-          <button class="chip" type="button" data-chip-search="Punjabi hits">Punjabi</button>
-          <button class="chip" type="button" data-chip-search="English pop hits">Pop</button>
+          <button class="chip" type="button" data-chip-search="Bollywood">Bollywood</button>
+          <button class="chip" type="button" data-chip-search="Punjabi">Punjabi</button>
+          <button class="chip" type="button" data-chip-search="Hindi">Hindi</button>
+          <button class="chip" type="button" data-chip-search="Pop">Pop</button>
+          <button class="chip" type="button" data-chip-search="Hip-Hop">Hip-Hop</button>
+          <button class="chip" type="button" data-chip-search="Electronic">Electronic</button>
+        </div>
+
+        <div class="install-banner" id="installBanner" hidden>
+          <img src="icon-192.png" alt="" width="44" height="44" />
+          <span class="install-meta">
+            <strong>Install the real app</strong>
+            <small id="installText">Full songs, home-screen icon, fullscreen — no login.</small>
+          </span>
+          <button class="install-btn" type="button" id="installBtn">Install app</button>
+          <button class="icon-btn" type="button" id="installDismiss" aria-label="Dismiss install banner">✕</button>
         </div>
 
         <section aria-labelledby="quickTitle">
@@ -59,7 +73,7 @@
         <section aria-labelledby="madeTitle">
           <div class="section-head">
             <h2 class="section-title" id="madeTitle">Made for you</h2>
-            <span class="section-sub">Trending picks</span>
+            <span class="section-sub">Fresh full songs</span>
           </div>
           <div class="h-row" id="madeRow" aria-live="polite">
             <div class="skeleton card-skel"></div><div class="skeleton card-skel"></div><div class="skeleton card-skel"></div>
@@ -69,8 +83,8 @@
         <section aria-labelledby="topTitle">
           <div class="section-head">
             <div>
-              <h2 class="section-title" id="topTitle">India's Top Songs</h2>
-              <p class="section-sub">Live chart · 30s previews</p>
+              <h2 class="section-title" id="topTitle">Trending Now</h2>
+              <p class="section-sub">Full songs · free · no login</p>
             </div>
             <button class="text-btn" type="button" id="playTopBtn">▶ Play all</button>
           </div>
@@ -78,14 +92,14 @@
           <ol class="song-list" id="topList"></ol>
         </section>
 
-        <p class="footnote">Previews are 30 seconds via Apple Music / iTunes. This is a fan-made UI project, not affiliated with Spotify or Apple.</p>
+        <p class="footnote">Full songs stream free from Audius independent artists — not the Spotify/Bollywood catalogue. No login needed. Fan-made UI project, not affiliated with Spotify.</p>
       </section>
 
       <!-- ============ SEARCH ============ -->
       <section class="screen" id="screen-search" aria-label="Search" hidden>
         <header class="screen-header">
           <h1 class="screen-title">Search</h1>
-          <p class="screen-sub">Songs, artists and albums</p>
+          <p class="screen-sub">Full songs &amp; artists · no login</p>
         </header>
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
@@ -115,7 +129,7 @@
         <header class="screen-header row">
           <div>
             <h1 class="screen-title">Your Library</h1>
-            <p class="screen-sub">Liked songs &amp; playlists</p>
+            <p class="screen-sub">Liked songs, playlists &amp; your MP3s</p>
           </div>
           <button class="round-btn" type="button" id="newPlaylistBtn" aria-label="Create new playlist">＋</button>
         </header>
@@ -129,6 +143,16 @@
             </span>
             <span class="chevron" aria-hidden="true">›</span>
           </button>
+
+          <button class="liked-card mp3-card" type="button" id="mp3Card">
+            <span class="liked-art mp3-art" aria-hidden="true">♫</span>
+            <span class="liked-meta">
+              <strong>My MP3s</strong>
+              <small id="mp3Count">Add your own songs — full &amp; offline</small>
+            </span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+          <input id="mp3Input" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" multiple hidden aria-label="Add MP3 files" />
 
           <div class="section-head">
             <h2 class="section-title small">Your playlists</h2>
@@ -150,6 +174,7 @@
           <div class="detail-actions">
             <button class="play-pill" type="button" id="detailPlay">▶ Play</button>
             <button class="ghost-pill" type="button" id="detailShuffle">⇄ Shuffle</button>
+            <button class="ghost-pill" type="button" id="detailAddMp3" hidden>＋ Add MP3s</button>
             <button class="ghost-pill danger" type="button" id="detailDelete" hidden>Delete playlist</button>
           </div>
           <ol class="song-list" id="detailList"></ol>
@@ -193,8 +218,8 @@
       <header class="np-head">
         <button class="icon-btn" type="button" id="npClose" aria-label="Close Now Playing">⌄</button>
         <div class="np-head-meta">
-          <small>PLAYING 30s PREVIEW</small>
-          <strong id="npContext">India's Top Songs</strong>
+          <small id="npKind">PLAYING FULL SONG</small>
+          <strong id="npContext">Trending Now</strong>
         </div>
         <button class="icon-btn" type="button" id="npAdd" aria-label="Add to playlist">＋</button>
       </header>
@@ -211,7 +236,7 @@
 
         <label class="sr-only" for="seek">Seek</label>
         <input class="seek" id="seek" type="range" min="0" max="1000" value="0" step="1" />
-        <div class="time-row"><span id="timeNow">0:00</span><span class="preview-tag">30s preview</span><span id="timeLeft">-0:30</span></div>
+        <div class="time-row"><span id="timeNow">0:00</span><span class="preview-tag" id="fullTag">FULL SONG</span><span id="timeLeft">-0:00</span></div>
 
         <div class="np-controls">
           <button class="icon-btn mode" type="button" id="shuffleBtn" aria-label="Shuffle" aria-pressed="false">⇄</button>
@@ -240,7 +265,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </main>
 
-  <p class="desktop-hint">iOS Spotify Music · static site — open <code>index.html</code> or serve this folder / enable GitHub Pages.</p>
+  <p class="desktop-hint">iOS Spotify Music · free full songs · installable app — open the live link on your phone and tap <code>Install app</code>.</p>
 
   <audio id="audio" preload="metadata"></audio>
   <script src="app.js" defer></script>

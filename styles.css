@@ -353,3 +353,28 @@ img{display:block}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Full-song pill + install banner + My MP3s */
+.full-pill{
+  flex:0 0 auto;font-size:10.5px;font-weight:800;color:#000;background:var(--green-bright);
+  border-radius:5px;padding:2px 6px;letter-spacing:.04em;
+}
+.install-banner{
+  display:flex;align-items:center;gap:11px;margin:12px 0 4px;padding:11px 12px;
+  border-radius:var(--radius);background:rgba(29,185,84,.16);
+  border:1px solid rgba(30,215,96,.45);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  animation:fadeUp .3s ease both;
+}
+.install-banner img{width:44px;height:44px;border-radius:11px;flex:0 0 auto}
+.install-meta{flex:1;min-width:0}
+.install-meta strong{display:block;font-size:14.5px}
+.install-meta small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block;margin-top:1px}
+.install-btn{
+  flex:0 0 auto;background:var(--green);color:#000;font-weight:800;font-size:13.5px;
+  border-radius:999px;padding:10px 16px;transition:transform .15s;
+}
+.install-btn:active{transform:scale(.95)}
+.install-banner .icon-btn{width:30px;height:30px;font-size:13px}
+.mp3-card{margin-top:10px}
+.mp3-art{background:linear-gradient(135deg,#0d7a36,#1ed760);color:#000;font-weight:800}
